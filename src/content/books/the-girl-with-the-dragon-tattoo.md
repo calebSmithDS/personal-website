@@ -17,7 +17,7 @@ publishedYear:
 cover: ./covers/the-girl-with-the-dragon-tattoo.jpg
 summary: ""
 series: Millennium
-seriesNumber: "1"
+seriesNumber: 1
 ---
 
 ## Spoiler-Free Thoughts
