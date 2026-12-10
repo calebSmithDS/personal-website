@@ -1,12 +1,14 @@
 ---
 share: true
 title: The Girl With The Dragon Tattoo
-author: []
-genres: []
+author:
+  - Stieg Larsson
+genres:
+  - Crime, Mystery
 tags: []
 status: finished
-rating: "7.5"
-pages: "531"
+rating: 7.5
+pages: 531
 reread: false
 timesRead: 1
 dateStarted: 2026-12-09
