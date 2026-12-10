@@ -1,0 +1,26 @@
+---
+import '../styles/books.css';
+
+interface Props {
+  title: string;
+  maxWidth?: 'narrow' | 'wide';
+}
+
+const { title, maxWidth = 'wide' } = Astro.props;
+const containerWidth = maxWidth === 'narrow' ? 'max-w-3xl' : 'max-w-5xl';
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-[var(--books-bg)] text-[var(--books-text)] selection:bg-[#a882ff]/25 selection:text-[#e2d6ff]">
+    <main class:list={['mx-auto px-5 py-12 sm:px-8 sm:py-16', containerWidth]}>
+      <slot />
+    </main>
+  </body>
+</html>

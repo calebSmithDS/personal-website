@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BooksLayout from '../../layouts/BooksLayout.astro';
+import BookShelf, { type BookCardItem } from '../../components/books/BookShelf';
+
+const rawBooks = (await getCollection('books', ({ data }) => data.share === true)).sort(
+  (a, b) => (b.data.dateFinished?.getTime() ?? 0) - (a.data.dateFinished?.getTime() ?? 0)
+);
+
+const books: BookCardItem[] = await Promise.all(
+  rawBooks.map(async (book) => {
+    let coverUrl: string | null = null;
+    if (book.data.cover) {
+      const optimized = await getImage({
+        src: book.data.cover,
+        width: 440,
+        format: 'webp',
+      });
+      coverUrl = optimized.src;
+    }
+
+    return {
+      slug: book.id,
+      title: book.data.title,
+      author: book.data.author,
+      genres: book.data.genres,
+      tags: book.data.tags,
+      status: book.data.status,
+      rating: book.data.rating ?? null,
+      coverUrl,
+      reread: book.data.reread,
+    };
+  })
+);
+---
+
+<BooksLayout title="Books" maxWidth="wide">
+  <BookShelf books={books} client:load />
+</BooksLayout>

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --books-bg: #1a1a1a;
+  --books-surface: #212121;
+  --books-surface-hover: #262626;
+  --books-border: #303030;
+  --books-text: #e2e2e2;
+  --books-muted: #8a8a8a;
+  --books-accent: #a882ff;
+  --books-accent-soft: rgba(168, 130, 255, 0.14);
+  --books-accent-border: rgba(168, 130, 255, 0.55);
+}
+
+@layer base {
+  body {
+    background-color: var(--books-bg);
+    color: var(--books-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Markdown review body styling */
+.review-prose h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--books-text);
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.review-prose h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--books-text);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.review-prose p {
+  color: #cfcfcf;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.review-prose ul,
+.review-prose ol {
+  color: #cfcfcf;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.review-prose ul {
+  list-style-type: disc;
+}
+
+.review-prose ol {
+  list-style-type: decimal;
+}
+
+.review-prose a {
+  color: var(--books-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.review-prose details {
+  background-color: var(--books-surface);
+  border: 1px solid var(--books-border);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.15rem;
+  margin: 1rem 0;
+  transition: border-color 150ms ease;
+}
+
+.review-prose details[open] {
+  border-color: var(--books-accent-border);
+}
+
+.review-prose summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--books-accent);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+.review-prose summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-prose summary::before {
+  content: "▶";
+  font-size: 0.7rem;
+  color: var(--books-accent);
+  transition: transform 150ms ease;
+}
+
+.review-prose details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.review-prose details > *:not(summary) {
+  margin-top: 0.85rem;
+}
+
+.review-prose blockquote {
+  background-color: var(--books-surface);
+  border-left: 3px solid var(--books-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  color: #a3a3a3;
+  font-style: italic;
+}
+
+.review-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
