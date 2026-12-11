@@ -92,7 +92,6 @@ function coalesceNullArrayField(frontmatter, key) {
 function stripNotesSection(body) {
   const lines = body.split('\n');
   const kept = [];
-  let skippingNotes = false;
   let activeFence = null;
 
   for (const line of lines) {
@@ -108,19 +107,11 @@ function stripNotesSection(body) {
       ) {
         activeFence = null;
       }
-    } else if (!activeFence) {
-      if (!skippingNotes && /^ {0,3}##[ \t]+notes(?:[ \t]+#+)?[ \t]*$/i.test(line)) {
-        skippingNotes = true;
-        continue;
-      }
-      if (skippingNotes && /^ {0,3}#{1,2}[ \t]+\S/.test(line)) {
-        skippingNotes = false;
-      }
+    } else if (!activeFence && /^ {0,3}##[ \t]+notes(?:[ \t]+#+)?[ \t]*$/i.test(line)) {
+      break;
     }
 
-    if (!skippingNotes) {
-      kept.push(line);
-    }
+    kept.push(line);
   }
 
   return kept.join('\n').trim();
