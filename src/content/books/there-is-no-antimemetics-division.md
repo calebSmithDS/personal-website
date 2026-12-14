@@ -104,4 +104,3 @@ At its core, the battle is about fighting a war against your own mental facultie
 > "Its malevolent gravity drags humanity and all human ideas into its orbit, warping them beyond recognition... It turns people into people who do not see people as people."
 
 > "'Ideas can be killed,' she says, stepping into the airlock. 'How?' 'With better ideas.'"
-
